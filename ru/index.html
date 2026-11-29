@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Villa Vi-Ta, Затока: коттеджи на первой линии, 50 м до моря</title>
+<title>Villa Vi-Ta, Затока: отель на первой линии моря, коттеджи и номера</title>
 <meta name="description" content="Коттеджи на 6-8 человек и номера в Затоке, Каролино-Бугаз, первая линия: свой пляж в 50 м, кухня, дворик с мангалом, генератор. Цены сезона по датам, бронь напрямую в Viber.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
@@ -43,10 +43,10 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll
 :root{
   --ink:#0c0c0c; --muted:#55524d; --line:#e4dfd6; --paper:#fff; --sand:#f4efe6; --sand-2:#e9e0d1; --sea:#0b4f8a;
   --frame:24px;
-  --fs-display:clamp(48px,9.6vw,184px);
+  --fs-display:clamp(44px,6.6vw,128px); --hink:#0b1820;
   --shrink-end:.5;
   --fs-row:clamp(13px,1.35vw,24px);
-  --fs-micro:13px; --fs-lede:16px;
+  --fs-micro:14px; --fs-lede:16px;
   --ease:cubic-bezier(.16,1,.3,1);
   --wrap:1320px; --pad:clamp(20px,3vw,48px);
   --shrink:1; --exit:0; --exit-row:0; --reveal:0; --s2:0; --s3:0; --push:0;
@@ -60,12 +60,13 @@ img{display:block;max-width:100%}
 .skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#fff;color:#000;padding:10px 14px;border-radius:8px}
 .skip:focus{left:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.micro{font-size:var(--fs-micro);font-weight:500;line-height:1.2;text-transform:uppercase;letter-spacing:.07em}
+.micro{font-size:var(--fs-micro);font-weight:600;line-height:1.2;text-transform:uppercase;letter-spacing:.07em}
 .hit{position:relative}.hit::after{content:"";position:absolute;inset:-14px -8px}
 
 /* ===== SEA SERENADE STORY ===== */
 .ss{position:relative;height:490vh;background:#000}
 .ss__stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:#000}
+.ss__stick.ink-light{--hink:#fff}
 .stage{position:absolute;inset:0;z-index:0;opacity:calc(1 - var(--stage-out))}
 .stage picture,.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .stage img{transform:scale(calc(1.16 - var(--push) * .16));transform-origin:50% 62%;will-change:transform}
@@ -82,8 +83,10 @@ img{display:block;max-width:100%}
 .reveal picture,.reveal img{position:absolute;top:50%;left:50%;width:100vw;height:100vh;height:100svh;max-width:none;object-fit:cover;
   transform:translate(-50%,-50%) rotate(calc(var(--rot) * -1))}
 .reveal picture{transform:none;top:0;left:0;width:100%;height:100%}
+.reveal video{position:absolute;top:50%;left:50%;width:100vw;height:100vh;height:100svh;object-fit:cover;transform:translate(-50%,-50%) rotate(calc(var(--rot) * -1));opacity:0;transition:opacity .4s}
+.reveal video.is-live{opacity:1}
 
-.layer{position:absolute;inset:0;z-index:10;mix-blend-mode:difference;color:#fff;pointer-events:none;
+.layer{position:absolute;inset:0;z-index:10;color:var(--hink);transition:color .35s linear;pointer-events:none;
   padding:max(var(--frame),env(safe-area-inset-top)) max(var(--frame),env(safe-area-inset-right)) max(var(--frame),env(safe-area-inset-bottom)) max(var(--frame),env(safe-area-inset-left))}
 .layer a,.layer button{pointer-events:auto}
 .frame{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto}
@@ -98,7 +101,7 @@ img{display:block;max-width:100%}
 .brand[data-title="crew"] .line[data-role="main"],.brand[data-title="crew"] .line[data-role="alt"]{transform:translateY(-120%)}
 .brand[data-title="crew"] .line[data-role="crew"]{transform:none}
 .slot+.slot .line{transition-delay:80ms}
-.brand__row{display:flex;justify-content:space-between;gap:.6em;margin-top:.35em;font-size:var(--fs-row);font-weight:600;text-transform:uppercase;letter-spacing:.04em;line-height:1;white-space:nowrap}
+.brand__row{display:flex;justify-content:space-between;gap:.8em;margin-top:.45em;font-size:var(--fs-row);font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1;white-space:nowrap}
 .brand__row,.lede,.ffoot{opacity:calc(1 - var(--exit));filter:blur(calc(var(--exit) * 12px));transform:translate3d(0,calc(var(--exit) * -28px),0)}
 .brand__row{--exit:var(--exit-row)}
 .chrome{grid-area:1/2;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
@@ -111,7 +114,7 @@ img{display:block;max-width:100%}
 .cright{display:flex;align-items:flex-start;gap:clamp(14px,1.6vw,28px)}
 .lang{display:flex;gap:8px}
 .lang a[aria-current="true"]{text-decoration:underline;text-underline-offset:4px}
-.lede{grid-area:2/2;align-self:start;margin:clamp(40px,9vh,110px) 0 0;max-width:clamp(280px,26vw,400px);font-size:clamp(16px,1.25vw,19px);line-height:1.45;font-weight:500}
+.lede{grid-area:2/2;align-self:start;margin:12px 0 0;max-width:clamp(300px,27vw,420px);color:#0b1820;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:16px;padding:14px 18px;font-size:clamp(16px,1.25vw,19px);line-height:1.45;font-weight:500}
 .lede b{font-weight:600}
 .ffoot{grid-area:3/2;display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
 .sec2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto}
@@ -134,13 +137,14 @@ img{display:block;max-width:100%}
 .ss-cta.on{pointer-events:auto}
 @media (max-width:899px){.nav{display:none}}
 @media (max-width:767px){
-  :root{--frame:20px;--fs-display:clamp(56px,19vw,120px);--fs-row:16px;--fs-micro:14px;--fs-lede:17px}
+  :root{--frame:20px;--fs-display:clamp(48px,15vw,92px);--fs-row:16px;--fs-micro:14px;--fs-lede:17px}
   .frame{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto}
   .chrome{grid-area:1/1}
   .clock span{display:none}
   .brand{grid-area:2/1;margin-top:4vh}
   .brand__row{flex-direction:column;gap:.35em;align-items:flex-start;white-space:normal}
-  .lede{grid-area:3/1;align-self:start;margin:3.5vh 0 0;max-width:30ch;font-size:17px}
+  .lede{grid-area:3/1;align-self:end;margin:0 0 12px;max-width:none;font-size:16px;color:#0b1820;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:16px;padding:14px 16px}
+  .ffoot{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;padding:12px 16px;color:#0b1820}
   .ffoot{grid-area:4/1}
   .sec2{grid-template-columns:1fr}.s2-st{grid-area:2/1}
   .sec3{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto auto;column-gap:var(--frame)}
@@ -371,6 +375,7 @@ img{display:block;max-width:100%}
     <source media="(max-width: 767px)" srcset="../media/ss-reveal-m.webp">
     <img src="../media/ss-reveal-d.webp" alt="" width="1440" height="810" loading="eager">
    </picture>
+   <video id="revealVideo" muted loop playsinline preload="none" data-d="../media/ss-reveal-d.mp4" data-m="../media/ss-reveal-m.mp4"></video>
   </div>
 
   <div class="layer sec2" aria-hidden="true">
@@ -395,9 +400,9 @@ img{display:block;max-width:100%}
      <span class="line" data-role="alt" aria-hidden="true">линия</span>
      <span class="line" data-role="crew" aria-hidden="true">пляж</span>
     </span>
-    <span class="brand__row"><span>Первая линия</span><span>Каролино-Бугаз</span><span>Затока</span></span>
+    <span class="brand__row"><span>Отель на первой линии моря</span><span>Затока, Каролино-Бугаз</span></span>
    </div>
-   <h1 class="sr">Villa Vi-Ta: коттеджи и номера на первой линии в Затоке, Каролино-Бугаз</h1>
+   <h1 class="sr">Villa Vi-Ta: отель на первой линии моря в Затоке, Каролино-Бугаз, коттеджи и номера</h1>
    <div class="chrome micro">
     <div class="clock"><time id="clock">[ 12:00 ]</time><span>Затока<br>по Киеву</span></div>
     <nav class="nav" aria-label="Главное меню">
@@ -411,8 +416,8 @@ img{display:block;max-width:100%}
      <a class="contact hit" href="#bron">&#8627;&nbsp;Цена на&nbsp;даты</a>
     </div>
    </div>
-   <p class="lede"><b>Пять коттеджей на&nbsp;6-8 человек и&nbsp;четыре номера</b> в&nbsp;50&nbsp;метрах от&nbsp;Черного моря, со&nbsp;своим пляжем. Бронь напрямую с&nbsp;Ольгой, без посредников.</p>
-   <div class="ffoot micro"><span>Лето 2027</span><a class="hit" href="#pro-vilu">Листайте вниз</a></div>
+   <p class="lede"><b>Вилла на&nbsp;самом берегу Черного моря:</b> до&nbsp;песка 50&nbsp;метров, свой пляж с&nbsp;зонтиками. Пять коттеджей на&nbsp;6-8 человек и&nbsp;четыре номера. Бронь напрямую с&nbsp;Ольгой.</p>
+   <div class="ffoot micro"><span>Принимаем заявки на лето</span><a class="hit" href="#pro-vilu">Листайте вниз</a></div>
   </div>
 
   <div class="ss-cta" id="ssCta"><a class="pill pill--light" href="#bron">Подобрать коттедж и цену</a></div>
@@ -424,8 +429,8 @@ img{display:block;max-width:100%}
 <section class="sec" id="pro-vilu" aria-labelledby="pro-h">
  <div class="wrap">
   <div class="head rv">
-   <div><p class="eyebrow">Villa Vi-Ta с 2015 года</p><h2 class="h2" id="pro-h">Отдельный дом на&nbsp;компанию у&nbsp;самого моря</h2></div>
-   <p class="lead">Два этажа на&nbsp;одну компанию: у&nbsp;каждого своя спальня, утром два душа, вечером мангал в&nbsp;своём дворике. Многие гости возвращаются сюда год за&nbsp;годом.</p>
+   <div><p class="eyebrow">Villa Vi-Ta с 2015 года</p><h2 class="h2" id="pro-h">Отель у&nbsp;самого моря, дом на&nbsp;компанию</h2></div>
+   <p class="lead">Вилла стоит на&nbsp;самом берегу, из&nbsp;окон видно море. Два этажа на&nbsp;одну компанию: у&nbsp;каждого своя спальня, утром два душа, вечером мангал в&nbsp;своём дворике. Сюда едут семьями, с&nbsp;друзьями, на&nbsp;дни рождения.</p>
   </div>
   <div class="facts rv">
    <div class="fact"><div class="fact__n"><span data-count="5">5</span></div><p>двухэтажных коттеджей, каждый на&nbsp;6-8 человек</p></div>
@@ -452,7 +457,7 @@ img{display:block;max-width:100%}
     <button type="button" data-p="4" aria-pressed="false">Сентябрь</button>
    </div>
   </div>
-  <p class="note-p">Цены сезона 2026 за&nbsp;коттедж в&nbsp;сутки, за&nbsp;основные места. Дополнительное место 500&nbsp;грн. Цены на&nbsp;2027 подтвердит Ольга.</p>
+  <p class="note-p">Цены за&nbsp;коттедж в&nbsp;сутки, за&nbsp;основные места, с&nbsp;сайта виллы. Дополнительное место 500&nbsp;грн. Цену на&nbsp;ваши даты подтвердит Ольга.</p>
   <div class="cards" id="cottageCards"></div>
  </div>
 </section>
@@ -473,7 +478,7 @@ img{display:block;max-width:100%}
     <button type="button" data-p="4" aria-pressed="false">Сентябрь</button>
    </div>
   </div>
-  <p class="note-p">Цены сезона 2026 за&nbsp;номер в&nbsp;сутки.</p>
+  <p class="note-p">Цены за&nbsp;номер в&nbsp;сутки, с&nbsp;сайта виллы.</p>
   <div class="cards cards--rooms" id="roomCards"></div>
  </div>
 </section>
@@ -491,8 +496,8 @@ img{display:block;max-width:100%}
     <li><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg><span><b>Wi-Fi</b>в&nbsp;коттеджах и&nbsp;на&nbsp;территории</span></li>
     <li><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 17v2m10-2v2M7 11h4"/></svg><span><b>Парковка</b>во&nbsp;дворе виллы</span></li>
     <li><svg viewBox="0 0 24 24"><path d="M4 21h16M7 21V11h10v10M5 11l7-7 7 7"/></svg><span><b>Свой дворик</b>мангал, качели, шезлонг, ротанговая мебель</span></li>
-    <li><svg viewBox="0 0 24 24"><path d="M4 4h16v6H4zM6 10v10m12-10v10M4 15h16"/></svg><span><b>Кухня-студия</b>плита, холодильник, микроволновка, стиральная машина, посуда</span></li>
-    <li><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="12" r="3"/></svg><span><b>Сейф и кондиционер</b>в&nbsp;каждой комнате, фумигаторы от&nbsp;комаров</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M4 4h16v6H4zM6 10v10m12-10v10M4 15h16"/></svg><span><b>Кухня-студия</b>плита, холодильник, микроволновка, стиральная машина, посуда, фильтр для воды</span></li>
+    <li><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="12" r="3"/></svg><span><b>Сейф, кондиционер и&nbsp;TV</b>в&nbsp;каждой комнате, фен, фумигаторы от&nbsp;комаров</span></li>
    </ul>
   </div>
  </div>
@@ -637,8 +642,8 @@ img{display:block;max-width:100%}
 <section class="final" aria-labelledby="fin-h">
  <img src="../media/zakhid-plyazh.webp" alt="Закат на пляже у виллы" width="1600" height="1200" loading="lazy">
  <div class="wrap">
-  <h2 class="final__h" id="fin-h">Лето 2027 на&nbsp;первой линии</h2>
-  <p>Напишите Ольге ваши даты и&nbsp;сколько вас, и&nbsp;она скажет, какой коттедж свободен.</p>
+  <h2 class="final__h" id="fin-h">Лето на&nbsp;первой линии моря</h2>
+  <p>Принимаем заявки на&nbsp;летний сезон. Напишите Ольге ваши даты и&nbsp;сколько вас, и&nbsp;она скажет, какой коттедж свободен.</p>
   <div class="final__act">
    <a class="pill pill--light js-viber" href="viber://chat?number=%2B380970497723">Написать Ольге в Viber</a>
    <a class="pill pill--line" href="#bron">Посчитать цену</a>
@@ -652,7 +657,7 @@ img{display:block;max-width:100%}
   <div><div class="foot__b">Villa Vi-Ta</div><div>Затока, Каролино-Бугаз, кооператив «Перлина», 58</div></div>
   <div><a href="tel:+380970497723">+380 97 049 77 23</a><br><a href="tel:+380951621678">+380 95 162 16 78</a></div>
   <div><a href="https://www.instagram.com/villa_vita_zatoka/" target="_blank" rel="noopener noreferrer">Instagram</a><br><a href="../?lang=uk" data-lang="uk">Українська версія</a></div>
-  <p class="foot__n">Прототип сайта. Фото из&nbsp;Instagram, сайта и&nbsp;Google-карточки виллы. Цены с&nbsp;сайта виллы, сезон 2026.</p>
+  <p class="foot__n">Прототип сайта. Фото из&nbsp;Instagram, сайта и&nbsp;Google-карточки виллы, видео первого экрана собрано из&nbsp;их фото. Цены с&nbsp;сайта виллы.</p>
  </div>
 </footer>
 
@@ -669,7 +674,7 @@ var L={
  askPrice:'цену назовёт Ольга', withExtra:', с доп. местами', nights:['ночь','ночи','ночей'],
  gl:{2:'2',4:'3-4',6:'5-6',8:'7-8',10:'9 и больше'},
  m1:'Добрый день, Ольга! Пишу с сайта Villa Vi-Ta.', m2:'Хотим ', m3:' с ', m4:' по ', m5:'Нас ', mKids:', есть дети', mPet:', с питомцем до 5 кг',
- mAsk:'Подскажите, пожалуйста, цену на эти даты.', mSum1:'На сайте получилось ', mSum2:' грн по ценам 2026 года. Свободно ли на эти даты?',
+ mAsk:'Подскажите, пожалуйста, цену на эти даты.', mSum1:'На сайте получилось ', mSum2:' грн по ценам с сайта. Свободно ли на эти даты?',
  copied:'Текст скопирован: если Viber не вставил его сам, просто вставьте в чат.',
  cots:['Коттедж №1','Коттедж №2','Коттедж №3','Коттедж №4','Коттедж №5 с видом на море'],
  cotTags:['На 6 человек','На 8 человек','На 8 человек','На 8 человек','Выход к морю'], yard5:'дворик с беседкой',
@@ -685,6 +690,7 @@ document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener(
 
 /* ===== sea serenade scroll story ===== */
 (function(){
+ var stick=document.querySelector('.ss__stick'),rv=document.getElementById('revealVideo');
  var ss=document.querySelector('.ss'),root=document.documentElement,brand=document.querySelector('.brand'),cta=document.getElementById('ssCta');
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var C={shrink:[0,.42],exitRow:[.04,.3],exit:[.4,.62],reveal:[.6,1],s2:[0,.32],s3w:[.62,.95]};
@@ -712,12 +718,15 @@ document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener(
   root.style.setProperty('--s2',p2.toFixed(4));
   root.style.setProperty('--s3',p3.toFixed(4));
   var c=cl((p3-.8)/.15);cta.style.setProperty('--cta',c.toFixed(3));cta.classList.toggle('on',c>.5);
+  stick.classList.toggle('ink-light',p3>.1);
+  if(rv&&rv.dataset.ok){if(r>.02&&rv.paused)rv.play().catch(function(){});else if(r<=.02&&!rv.paused)rv.pause()}
   var t=p3>.32?'crew':r>.55?'alt':'main';if(t!==title){title=t;brand.setAttribute('data-title',t)}
   mbar.classList.toggle('on',ss.getBoundingClientRect().bottom<vh*.5);
  }
  var mbar=document.getElementById('mbar');
  window.__ss=onScroll;
  /* scroll-scrubbed hero video: separate file for phone and desktop */
+ if(rv&&!RM&&rv.dataset.d){fetch(rv.dataset.d,{method:'HEAD'}).then(function(r){if(!r.ok)return;rv.src=matchMedia('(max-width: 767px)').matches?rv.dataset.m:rv.dataset.d;rv.preload='auto';rv.dataset.ok=1;rv.addEventListener('loadeddata',function(){rv.classList.add('is-live')},{once:true});onScroll()}).catch(function(){})}
  var hv=document.getElementById('heroVideo'),target=0,cur=0;
  if(hv&&!RM){
   hv.src=matchMedia('(max-width: 767px)').matches?hv.dataset.m:hv.dataset.d;
