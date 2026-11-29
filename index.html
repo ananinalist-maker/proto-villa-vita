@@ -887,7 +887,7 @@ body.nav-open{overflow:hidden}
     return{n:ns.length,sum:sum,unknown:unknown,extra:extra}}
   function build(){
     var res=document.getElementById('res'),opts=options();if(!st.pick||!opts.some(function(o){return o.id===st.pick}))st.pick=opts[0].id;
-    res.innerHTML=opts.map(function(o){var c=calc(o);return '<button type="button" class="res__item" aria-pressed="'+(o.id===st.pick)+'" data-id="'+o.id+'"><img src="media/'+o.ph[0]+'.webp" alt="" width="88" height="66"><span><b>'+o.name+'</b><span>до '+o.main+' осіб'+(o.extra?', + '+o.extra+' дод. місць':'')+'</span></span><span class="res__sum">'+(c.unknown?'ціну назве Ольга':fmt(c.sum)+' грн')+'<small>'+c.n+' '+nW(c.n)+(c.extra?', з дод. місцями':'')+'</small></span></button>'}).join('');
+    res.innerHTML=opts.map(function(o){var c=calc(o);return '<button type="button" class="res__item" aria-pressed="'+(o.id===st.pick)+'" data-id="'+o.id+'"><img src="media/'+o.ph[0]+'.webp" alt="" width="88" height="66"><span><b>'+o.name+'</b><span>до '+o.main+' осіб'+(o.extra?' + '+o.extra+' дод.':'')+'</span></span><span class="res__sum">'+(c.unknown?'ціну назве Ольга':fmt(c.sum)+' грн')+'<small>'+c.n+' '+nW(c.n)+(c.extra?', з дод. місцями':'')+'</small></span></button>'}).join('');
     res.querySelectorAll('.res__item').forEach(function(b){b.addEventListener('click',function(){st.pick=b.dataset.id;build()})});
     var o=COTS.concat(ROOMS).filter(function(x){return x.id===st.pick})[0],c=calc(o),kids=document.getElementById('kids').checked,pet=document.getElementById('pet').checked;
     var gl={2:'2',4:'3-4',6:'5-6',8:'7-8',10:'9 і більше'}[st.g];
