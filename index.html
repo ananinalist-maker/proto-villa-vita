@@ -363,6 +363,7 @@ img{display:block;max-width:100%}
     <source media="(max-width: 767px)" srcset="media/ss-hero-m.webp">
     <img src="media/ss-hero-d.webp" alt="" width="1440" height="810" fetchpriority="high">
    </picture>
+   <video id="heroVideo" muted playsinline preload="auto" data-d="media/ss-hero-d.mp4" data-m="media/ss-hero-m.mp4"></video>
   </div>
 
   <div class="reveal" aria-hidden="true">
@@ -716,6 +717,22 @@ document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener(
  }
  var mbar=document.getElementById('mbar');
  window.__ss=onScroll;
+ /* scroll-scrubbed hero video: separate file for phone and desktop */
+ var hv=document.getElementById('heroVideo'),target=0,cur=0;
+ if(hv&&!RM){
+  hv.src=matchMedia('(max-width: 767px)').matches?hv.dataset.m:hv.dataset.d;
+  hv.pause();
+  hv.addEventListener('loadeddata',function(){hv.currentTime=0;hv.classList.add('is-live')},{once:true});
+  (function tick(){
+   var d=hv.duration;
+   if(d&&hv.readyState>=2){
+    var vh=innerHeight,y=-ss.getBoundingClientRect().top,p=cl(y/(1.6*vh*.62));
+    target=p*(d-.08);cur+=(target-cur)*.12;if(Math.abs(target-cur)<.004)cur=target;
+    if(!hv.seeking&&Math.abs(hv.currentTime-cur)>.02)hv.currentTime=cur;
+   }
+   requestAnimationFrame(tick);
+  })();
+ }
  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',measure);
  measure();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
 })();
